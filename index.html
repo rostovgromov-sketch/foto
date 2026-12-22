@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' wss://*.web.telegram.org; worker-src 'self' blob:">
+<meta name="referrer" content="no-referrer">
+<title>Мои фото</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <b>Мои фото</b>
+  <div id="tools" hidden>
+    <select id="filter" aria-label="Альбом"></select>
+    <label class="btn">Добавить<input id="file" type="file" accept="image/*,.heic,.heif" multiple hidden></label>
+    <button id="logout">Выйти</button>
+  </div>
+</header>
+<p id="status" role="status"></p>
+
+<section id="setup" hidden>
+  <h2>Первый запуск</h2>
+  <p>Получите api_id и api_hash на <a href="https://my.telegram.org" target="_blank" rel="noopener">my.telegram.org</a> → API development tools. Они сохранятся только в этом браузере.</p>
+  <form id="keys">
+    <input name="id" inputmode="numeric" placeholder="api_id" required autocomplete="off">
+    <input name="hash" placeholder="api_hash" required autocomplete="off">
+    <button>Сохранить</button>
+  </form>
+</section>
+
+<section id="login" hidden>
+  <h2>Вход в Telegram</h2>
+  <div class="row">
+    <button id="byqr">По QR-коду (с компьютера)</button>
+    <button id="byphone">По номеру телефона</button>
+  </div>
+  <div id="qrbox" hidden>
+    <canvas id="qr"></canvas>
+    <p>В Telegram на телефоне: Настройки → Устройства → Подключить устройство.</p>
+  </div>
+  <form id="ask" hidden>
+    <label id="asklabel" for="answer"></label>
+    <input id="answer" autocomplete="off" required>
+    <button>Далее</button>
+  </form>
+  <p><button id="rekey" class="link">Изменить api_id</button></p>
+</section>
+
+<main id="app" hidden>
+  <div id="drop">
+    <input id="album" placeholder="Альбом для новых фото (необязательно)">
+    <span>Перетащите фото сюда или нажмите «Добавить»</span>
+  </div>
+  <div id="grid"></div>
+</main>
+
+<dialog id="viewer">
+  <img id="full" alt="">
+  <div class="row">
+    <span id="caption"></span>
+    <button id="download">Скачать оригинал</button>
+    <button id="remove">Удалить</button>
+    <button id="close">Закрыть</button>
+  </div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
