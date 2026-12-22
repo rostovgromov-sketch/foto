@@ -1,0 +1,1 @@
+{"private":true,"type":"module","dependencies":{"@mtcute/web":"0.32.9","@mtcute/core":"0.32.9","@mtcute/wasm":"0.32.9","qrcode":"1.5.4","heic-to":"1.6.7","esbuild":"0.28.2"}}
